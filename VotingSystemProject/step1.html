@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting System - Step 1</title>
+</head>
+<body>
+    <h2>Enter Candidate Names</h2>
+    <form action="/candidates" method="POST" id="candidateForm"></form>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const num = parseInt(params.get("num"));
+        const form = document.getElementById("candidateForm");
+        for (let i = 0; i < num; i++) {
+            form.innerHTML += `Candidate ${i+1}: <input type="text" name="candidate${i}" required><br>`;
+        }
+        form.innerHTML += '<button type="submit">Next</button>';
+    </script>
+</body>
+</html>

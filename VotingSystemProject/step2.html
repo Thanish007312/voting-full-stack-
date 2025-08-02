@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting System - Step 2</title>
+</head>
+<body>
+    <h2>Voting</h2>
+    <form action="/vote" method="POST" id="voteForm"></form>
+
+    <script>
+        fetch('/getCandidates')
+        .then(res => res.json())
+        .then(data => {
+            const form = document.getElementById("voteForm");
+            const voters = data.voters;
+            const candidates = data.candidates;
+            for (let i = 0; i < voters; i++) {
+                form.innerHTML += `<h3>Voter ${i+1}</h3>`;
+                candidates.forEach((cand, index) => {
+                    form.innerHTML += `<label><input type="radio" name="vote${i}" value="${index}" required>${cand}</label><br>`;
+                });
+            }
+            form.innerHTML += '<button type="submit">Submit Votes</button>';
+        });
+    </script>
+</body>
+</html>

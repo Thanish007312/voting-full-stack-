@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voting Result</title>
+</head>
+<body>
+    <h2>Result</h2>
+    <div id="result"></div>
+
+    <script>
+        fetch('/result')
+        .then(res => res.text())
+        .then(data => {
+            document.getElementById("result").innerText = data;
+        });
+    </script>
+</body>
+</html>
